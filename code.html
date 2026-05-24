@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEON VR - Beyond Reality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#003911",
+                        "surface-tint": "#abd600",
+                        "background": "#131313",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-container": "#00752a",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-bright": "#3a3939",
+                        "tertiary-fixed-dim": "#00e55b",
+                        "surface-variant": "#353534",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "inverse-primary": "#506600",
+                        "primary-fixed-dim": "#abd600",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-container": "#556d00",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#6bff83",
+                        "surface": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#8e9379",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "on-secondary": "#313030",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#6bff83",
+                        "outline-variant": "#444933",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-tertiary-fixed": "#002107",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary": "#c8c6c5",
+                        "on-background": "#e5e2e1",
+                        "on-primary": "#283500",
+                        "error-container": "#93000a",
+                        "primary-container": "#c3f400",
+                        "on-surface-variant": "#c4c9ac",
+                        "tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-surface": "#e5e2e1",
+                        "secondary-container": "#474746",
+                        "primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00531b",
+                        "primary-fixed": "#c3f400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-caps": ["JetBrains Mono"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "headline-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neon-glow-hover:hover {
+            box-shadow: inset 0 0 4px 1px var(--color-primary-fixed);
+            border-color: var(--color-primary-fixed);
+        }
+        .btn-primary {
+            background-color: var(--color-primary-fixed);
+            color: var(--color-on-primary-fixed);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(195, 244, 0, 0.4);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--color-surface-variant);
+            color: var(--color-primary);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            border-color: var(--color-primary-fixed);
+            box-shadow: inset 0 0 10px rgba(195, 244, 0, 0.2);
+        }
+        .input-cyber {
+            background-color: var(--color-surface-container);
+            border-bottom: 1px solid var(--color-surface-variant);
+            color: var(--color-on-surface);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .input-cyber:focus {
+            outline: none;
+            border-bottom-color: var(--color-primary-fixed);
+            box-shadow: 0 1px 10px -2px rgba(195, 244, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-background/80 backdrop-blur-md font-headline-lg text-headline-lg font-label-caps text-label-caps full-width top-0 border-b border-white/10 flat no shadows fixed w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-primary-fixed tracking-tighter">
+            NEON VR
+        </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-primary-fixed border-b-2 border-primary-fixed pb-1 hover:text-primary-fixed duration-300 Active: scale-95 opacity-80 uppercase" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors hover:text-primary-fixed duration-300 uppercase" href="#">Games</a>
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors hover:text-primary-fixed duration-300 uppercase" href="#">Specs</a>
+</nav>
+<div>
+<button class="btn-primary font-label-caps text-label-caps px-6 py-2 rounded-DEFAULT uppercase">Buy Now</button>
+</div>
+</header>
+<main class="flex-grow pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="NEON VR Headset" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU37hbKM60o_fQDYi5McG1cyfq9BmETIbx7XIwxQOhuMhNMl-__33Oxti2nNaMKvq5xZoMBFuIbUvJHcYYP7f0PNP0O3AFYAX6IBJmh6rYbhSAgdX41AlkIVLeYpd-9d2nNxGxc8dTk5XqyK0q4Jxe4WqchofaDGXUGRp5UcUMrwMw8H92s_OBbh5vVlm8Fyw0QbX5-CTQPYoRtQf8BP-GiUDFoBj56xL0Vq0jgnFdVNyCeitNbbvigWhvy8o_kTyyw19WTrR-yv4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background hidden md:block"></div>
+</div>
+<div class="relative z-10 container mx-auto px-margin-mobile md:px-margin-desktop text-center md:text-left flex flex-col md:flex-row items-center justify-between">
+<div class="max-w-2xl">
+<div class="inline-block px-3 py-1 mb-6 rounded-full bg-surface-container-high border border-white/10 text-tertiary-fixed font-label-caps text-label-caps uppercase tracking-widest flex items-center gap-2 w-max mx-auto md:mx-0">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span>
+                        System Ready
+                    </div>
+<h1 class="font-display-lg text-display-lg text-white mb-6 tracking-tighter">Beyond Reality.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-lg mx-auto md:mx-0">
+                        Experience the ultimate gaming immersion. Precision-engineered optics, zero-latency tracking, and unparalleled comfort designed for the next generation of virtual environments.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+<button class="btn-primary font-label-caps text-label-caps px-8 py-4 rounded-DEFAULT uppercase flex items-center justify-center gap-2">
+                            Pre-Order Now
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+<button class="btn-secondary font-label-caps text-label-caps px-8 py-4 rounded-DEFAULT uppercase flex items-center justify-center gap-2">
+                            View Specs
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Highlights Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest relative z-10">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">Engineered for Perfection</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Every component meticulously designed to dissolve the barrier between you and the digital world.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Highlight Card 1 -->
+<div class="glass-panel p-8 rounded-xl border border-surface-variant hover:border-primary-fixed/50 transition-colors duration-300 neon-glow-hover flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-6 text-primary-fixed shadow-[0_0_15px_rgba(195,244,0,0.2)]">
+<span class="material-symbols-outlined text-3xl">visibility</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-white uppercase mb-3">Dual 8K Resolution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Crystal clear optics with micro-OLED displays providing 4000 PPI for absolute visual fidelity.</p>
+</div>
+<!-- Highlight Card 2 -->
+<div class="glass-panel p-8 rounded-xl border border-surface-variant hover:border-primary-fixed/50 transition-colors duration-300 neon-glow-hover flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-6 text-primary-fixed shadow-[0_0_15px_rgba(195,244,0,0.2)]">
+<span class="material-symbols-outlined text-3xl">radar</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-white uppercase mb-3">Sub-Millimeter Tracking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Inside-out 6DOF tracking powered by neural network prediction for zero-latency movement.</p>
+</div>
+<!-- Highlight Card 3 -->
+<div class="glass-panel p-8 rounded-xl border border-surface-variant hover:border-primary-fixed/50 transition-colors duration-300 neon-glow-hover flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-6 text-primary-fixed shadow-[0_0_15px_rgba(195,244,0,0.2)]">
+<span class="material-symbols-outlined text-3xl">headphones</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-white uppercase mb-3">Spatial Audio Engine</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Integrated haptic audio drivers that deliver true 3D soundscapes directly to your perception.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Compatibility Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-background border-t border-white/5 relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-fixed/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-container-max mx-auto relative z-10 flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2">
+<h2 class="font-display-lg text-display-lg text-white mb-6">Universal Compatibility.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        NEON VR seamlessly integrates with your existing library. Connect flawlessly to PCVR, native standalone mode, or stream directly from your console. No barriers, just play.
+                    </p>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 glass-panel rounded-lg border border-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps text-white uppercase">SteamVR Native Support</span>
+</div>
+<div class="flex items-center gap-4 p-4 glass-panel rounded-lg border border-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps text-white uppercase">OpenXR Compatible</span>
+</div>
+<div class="flex items-center gap-4 p-4 glass-panel rounded-lg border border-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps text-white uppercase">Wireless PC Streaming (Wi-Fi 7)</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-[400px] glass-panel rounded-xl border border-surface-variant relative overflow-hidden group">
+<div class="absolute inset-0 bg-surface-container-high/50 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+<img alt="Gaming Setup" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A high-end gaming PC setup illuminated by striking green neon lights in a darkened room, emphasizing a cinematic and technologically advanced aesthetic consistent with a high-fidelity virtual reality ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxBc6oZE-yFiFnhyi56-6VY6grlGzHk_ixn10-rXH2NvpEfmFIZXvATvoDTG2hmng2X6_Ml8XPho-uc4hXFc9F7USYzmW7seGh978Z2gdZzaQIPs3P12RWjWtnG3gt2NXHx1--mpNvf8UlmL6iwZYj6PKF7iXxJXLutQTTO_CxHvwtpb1y4O8K2uPBMFB2Pf23YqGcF9JBAAD-_ggDl0yTpa02Q65nIO996zpRUipC09DRld8SVyJOcIGSkxNYnwjEirltrd97SgI"/>
+<div class="absolute inset-0 border-2 border-primary-fixed/0 group-hover:border-primary-fixed/50 transition-all duration-500 z-20 pointer-events-none rounded-xl shadow-[inset_0_0_20px_rgba(195,244,0,0)] group-hover:shadow-[inset_0_0_20px_rgba(195,244,0,0.2)]"></div>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container border-y border-white/5">
+<div class="max-w-3xl mx-auto text-center">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">Join the Network</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Subscribe for exclusive early access drops, firmware updates, and developer insights.</p>
+<form class="flex flex-col sm:flex-row gap-4 justify-center max-w-xl mx-auto">
+<input class="input-cyber w-full py-3 px-4 font-label-caps text-label-caps focus:ring-0 uppercase placeholder-on-surface-variant/50" placeholder="ENTER TRANSMISSION ADDRESS" required="" type="email"/>
+<button class="btn-primary font-label-caps text-label-caps px-8 py-3 rounded-DEFAULT uppercase whitespace-nowrap" type="submit">Initialize</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest font-body-md text-body-md font-label-md text-label-md full-width bottom border-t border-white/5 flat no shadows transition-all ease-in-out w-full py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto mt-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-lg text-headline-lg font-black text-on-surface mb-4 tracking-tighter">
+                NEON VR
+            </div>
+<p class="text-on-surface-variant max-w-sm mb-6">
+                © 2024 NEON VR Systems. All rights reserved. Precision engineered for immersion.
+            </p>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-primary-fixed uppercase mb-2">Platform</h4>
+<a class="text-on-surface-variant hover:text-tertiary-fixed duration-200" href="#">Hardware Support</a>
+<a class="text-on-surface-variant hover:text-tertiary-fixed duration-200" href="#">Newsletter</a>
+<a class="text-on-surface-variant hover:text-tertiary-fixed duration-200" href="#">Discord</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-primary-fixed uppercase mb-2">Legal</h4>
+<a class="text-on-surface-variant hover:text-tertiary-fixed duration-200" href="#">Support</a>
+<a class="text-on-surface-variant hover:text-tertiary-fixed duration-200" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-tertiary-fixed duration-200" href="#">Terms of Service</a>
+</div>
+</footer>
+</body></html>
